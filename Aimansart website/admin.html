@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aiman's Secure Studio Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #FDFBF7; color: #222222; }
+        h1, h2, h3, h4, .font-serif { font-family: 'Playfair Display', serif; }
+    </style>
+</head>
+<body class="bg-[#FDFBF7] text-[#222222]">
+
+    <!-- Security Check Script / Prompt on load -->
+    <script>
+        let savedConfig = JSON.parse(localStorage.getItem('aimansart_config')) || { pin: "Madina.992.me" };
+        let userPin = prompt("Enter Aiman's Secret Dashboard PIN:");
+        if (userPin !== savedConfig.pin) {
+            alert("Incorrect PIN! Access Denied.");
+            window.location.href = "index.html"; // Redirects away if PIN is wrong
+        }
+    </script>
+
+    <!-- Dashboard Header -->
+    <header class="bg-[#222222] text-white border-b border-[#D4AF37]/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-[#D4AF37] text-[#222222] font-serif font-bold flex items-center justify-center text-lg">AN</div>
+                <div>
+                    <h2 class="font-serif font-bold text-lg">Aiman's Secure Studio Dashboard</h2>
+                    <p class="text-[10px] text-[#D4AF37] uppercase tracking-widest">Authorized Access Only</p>
+                </div>
+            </div>
+            <a href="index.html" target="_blank" class="bg-white text-[#222222] px-4 py-2 text-xs font-semibold uppercase tracking-wider hover:bg-[#D4AF37] transition rounded-sm">
+                <i class="fa-solid fa-store mr-1"></i> View Live Store
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Dashboard Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-20 space-y-10">
+        
+        <!-- Stats -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div class="bg-white p-6 border border-[#F4EFEB] shadow-sm rounded-sm flex items-center justify-between">
+                <div>
+                    <p class="text-xs uppercase tracking-wider text-[#797672] font-medium">Total Artworks Listed</p>
+                    <h3 id="stat-total-art" class="font-serif text-3xl font-bold mt-1">0</h3>
+                </div>
+                <div class="w-12 h-12 bg-[#D4AF37]/10 text-[#D4AF37] rounded-full flex items-center justify-center text-xl">
+                    <i class="fa-solid fa-palette"></i>
+                </div>
+            </div>
+            <div class="bg-white p-6 border border-[#F4EFEB] shadow-sm rounded-sm flex items-center justify-between">
+                <div>
+                    <p class="text-xs uppercase tracking-wider text-[#797672] font-medium">Store Status</p>
+                    <h3 class="font-serif text-2xl font-bold text-green-600 mt-1">Active & Secured</h3>
+                </div>
+                <div class="w-12 h-12 bg-green-50 text-green-600 rounded-full flex items-center justify-center text-xl">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Artist Profile Settings -->
+        <div class="bg-white border border-[#F4EFEB] shadow-md p-8 rounded-sm">
+            <h3 class="font-serif text-2xl font-bold mb-1">Artist Profile & Contact Settings</h3>
+            <p class="text-xs text-[#797672] mb-6">Update your WhatsApp, Instagram, and Dashboard Secret PIN.</p>
+            <form onsubmit="saveArtistSettings(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-xs uppercase tracking-wider font-semibold mb-1">WhatsApp Number (e.g. 923001234567) *</label>
+                    <input type="text" id="settingWhatsapp" required class="w-full bg-[#FDFBF7] border border-[#797672]/30 p-3 text-sm rounded-sm">
+                </div>
+                <div>
+                    <label class="block text-xs uppercase tracking-wider font-semibold mb-1">Instagram Profile URL *</label>
+                    <input type="url" id="settingInsta" required class="w-full bg-[#FDFBF7] border border-[#797672]/30 p-3 text-sm rounded-sm">
+                </div>
+                <div>
+                    <label class="block text-xs uppercase tracking-wider font-semibold mb-1">Dashboard Secret PIN *</label>
+                    <input type="password" id="settingPin" required class="w-full bg-[#FDFBF7] border border-[#797672]/30 p-3 text-sm rounded-sm">
+                </div>
+                <div class="sm:col-span-2">
+                    <label class="block text-xs uppercase tracking-wider font-semibold mb-1">About Artist Bio *</label>
+                    <textarea id="settingAbout" rows="3" required class="w-full bg-[#FDFBF7] border border-[#797672]/30 p-3 text-sm rounded-sm"></textarea>
+                </div>
+                <div class="sm:col-span-2">
+                    <button type="submit" class="bg-[#222222] text-[#FDFBF7] px-6 py-3 text-xs uppercase tracking-wider font-semibold hover:bg-[#D4AF37] hover:text-[#222222] transition rounded-sm">Save Profile Settings</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Upload New Artwork -->
+        <div class="bg-white border border-[#F4EFEB] shadow-md p-8 rounded-sm">
+            <h3 class="font-serif text-2xl font-bold mb-1">Upload New Painting</h3>
+            <p class="text-xs text-[#797672] mb-6">Add a new artwork to your store gallery.</p>
+            <form onsubmit="handleArtistUpload(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-xs uppercase tracking-wider font-semibold mb-1">Artwork Title *</label>
+                    <input type="text" id="dashTitle" required placeholder="Surah Al-Waqiah" class="w-full bg-[#FDFBF7] border border-[#797672]/30 p-3 text-sm rounded-sm">
+                </div>
+                <div>
+                    <label class="block text-xs uppercase tracking-wider font-semibold mb-1">Price *</label>
+                    <input type="text" id="dashPrice" required placeholder="Rs. 20,000" class="w-full bg-[#FDFBF7] border border-[#797672]/30 p-3 text-sm rounded-sm">
+                </div>
+                <div>
+                    <label class="block text-xs uppercase tracking-wider font-semibold mb-1">Category *</label>
+                    <select id="dashCategory" class="w-full bg-[#FDFBF7] border border-[#797672]/30 p-3 text-sm rounded-sm">
+                        <option value="calligraphy">Islamic Calligraphy</option>
+                        <option value="decor">Home Decor Piece</option>
+                        <option value="surah">Surah Canvas</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs uppercase tracking-wider font-semibold mb-1">Dimensions *</label>
+                    <input type="text" id="dashDimensions" required placeholder="24 x 36 inches" class="w-full bg-[#FDFBF7] border border-[#797672]/30 p-3 text-sm rounded-sm">
+                </div>
+                <div class="sm:col-span-2">
+                    <label class="block text-xs uppercase tracking-wider font-semibold mb-1">Image URL *</label>
+                    <input type="url" id="dashImage" required placeholder="https://images.unsplash.com/..." class="w-full bg-[#FDFBF7] border border-[#797672]/30 p-3 text-sm rounded-sm">
+                </div>
+                <div class="sm:col-span-2">
+                    <label class="block text-xs uppercase tracking-wider font-semibold mb-1">Description *</label>
+                    <textarea id="dashDesc" rows="3" required class="w-full bg-[#FDFBF7] border border-[#797672]/30 p-3 text-sm rounded-sm"></textarea>
+                </div>
+                <div class="sm:col-span-2">
+                    <button type="submit" class="w-full bg-[#222222] text-[#FDFBF7] py-4 text-xs uppercase tracking-wider font-semibold hover:bg-[#D4AF37] hover:text-[#222222] transition rounded-sm">Publish Artwork</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Inventory Management -->
+        <div class="bg-white border border-[#F4EFEB] shadow-md p-8 rounded-sm">
+            <h3 class="font-serif text-2xl font-bold mb-6">Manage Inventory</h3>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-[#F4EFEB] text-xs uppercase tracking-wider border-b border-[#797672]/20">
+                            <th class="p-3">Artwork</th>
+                            <th class="p-3">Title</th>
+                            <th class="p-3">Category</th>
+                            <th class="p-3">Price</th>
+                            <th class="p-3 text-right">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dashboard-inventory-list" class="text-xs divide-y divide-[#F4EFEB]"></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        let products = JSON.parse(localStorage.getItem('aimansart_inventory')) || [
+            { id: 1, title: "Surah Ar-Rahman (Fabi-ayyi)", category: "calligraphy", price: "Rs. 25,000", dimensions: "24 x 36 in", image: "https://images.unsplash.com/photo-1541701494587-cb58502866ab?auto=format&fit=crop&q=80&w=800", desc: "Hand-painted acrylic." },
+            { id: 2, title: "Mihrab Arch Wall Hanging Set", category: "decor", price: "Rs. 12,000", dimensions: "16 x 24 in", image: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&q=80&w=800", desc: "Minimalist wooden carved arch." },
+            { id: 3, title: "Ayatul Kursi - Royal Gold Leaf", category: "surah", price: "Rs. 35,000", dimensions: "36 x 48 in", image: "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&q=80&w=800", desc: "Large statement wall art." }
+        ];
+
+        let artistConfig = JSON.parse(localStorage.getItem('aimansart_config')) || {
+            whatsapp: "923000000000",
+            instagram: "https://instagram.com",
+            pin: "1234",
+            about: "Hi, I am Aiman Noor, an independent artist specializing in handmade Islamic calligraphy..."
+        };
+
+        function renderDashboardInventory() {
+            const tbody = document.getElementById('dashboard-inventory-list');
+            document.getElementById('stat-total-art').innerText = products.length;
+            tbody.innerHTML = '';
+            products.forEach(item => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td class="p-3"><img src="${item.image}" class="w-12 h-12 object-cover rounded-sm border border-[#F4EFEB]"></td>
+                    <td class="p-3 font-semibold">${item.title}</td>
+                    <td class="p-3 uppercase tracking-wider text-[10px] text-[#797672]">${item.category}</td>
+                    <td class="p-3 font-serif font-bold text-[#D4AF37]">${item.price}</td>
+                    <td class="p-3 text-right">
+                        <button onclick="deleteProduct(${item.id})" class="bg-red-50 text-red-600 px-3 py-1.5 text-xs rounded hover:bg-red-600 hover:text-white transition">Delete</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function loadSettingsToForm() {
+            document.getElementById('settingWhatsapp').value = artistConfig.whatsapp;
+            document.getElementById('settingInsta').value = artistConfig.instagram;
+            document.getElementById('settingPin').value = artistConfig.pin;
+            document.getElementById('settingAbout').value = artistConfig.about;
+        }
+
+        function saveArtistSettings(e) {
+            e.preventDefault();
+            artistConfig.whatsapp = document.getElementById('settingWhatsapp').value;
+            artistConfig.instagram = document.getElementById('settingInsta').value;
+            artistConfig.pin = document.getElementById('settingPin').value;
+            artistConfig.about = document.getElementById('settingAbout').value;
+            localStorage.setItem('aimansart_config', JSON.stringify(artistConfig));
+            alert('Settings updated successfully!');
+        }
+
+        function handleArtistUpload(e) {
+            e.preventDefault();
+            const newArt = {
+                id: Date.now(),
+                title: document.getElementById('dashTitle').value,
+                price: document.getElementById('dashPrice').value,
+                category: document.getElementById('dashCategory').value,
+                dimensions: document.getElementById('dashDimensions').value,
+                image: document.getElementById('dashImage').value,
+                desc: document.getElementById('dashDesc').value
+            };
+            products.unshift(newArt);
+            localStorage.setItem('aimansart_inventory', JSON.stringify(products));
+            renderDashboardInventory();
+            document.getElementById('artistUploadForm').reset();
+            alert('Artwork published successfully!');
+        }
+
+        function deleteProduct(id) {
+            if (confirm('Delete this artwork?')) {
+                products = products.filter(item => item.id !== id);
+                localStorage.setItem('aimansart_inventory', JSON.stringify(products));
+                renderDashboardInventory();
+            }
+        }
+
+        window.onload = function() {
+            loadSettingsToForm();
+            renderDashboardInventory();
+        };
+    </script>
+</body>
+</html>
